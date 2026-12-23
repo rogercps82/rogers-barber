@@ -82,7 +82,7 @@ class ClientHomePage extends StatelessWidget {
                 title: Text(service.name),
                 subtitle: Text('${service.durationMinutes} min · valor ilustrativo'),
                 trailing: Text(
-                  'R$ ${service.illustrativePrice.toStringAsFixed(2).replaceAll('.', ',')}',
+                  'R\$ ${service.illustrativePrice.toStringAsFixed(2).replaceAll('.', ',')}',
                   style: const TextStyle(
                     color: BlackGoldTheme.gold,
                     fontWeight: FontWeight.bold,
