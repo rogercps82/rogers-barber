@@ -1,0 +1,123 @@
+# Roger's Barber — Fundação do Produto
+
+> Documento-base de produto, experiência visual e arquitetura. Este repositório é público: nunca incluir credenciais, tokens, chaves privadas, dados reais de clientes ou segredos de infraestrutura.
+
+## 1. Visão do produto
+
+A Roger's Barber será entregue em dois aplicativos distintos, conectados ao mesmo backend:
+
+- **Roger's Barber — Clientes:** cadastro público de clientes, descoberta de serviços e profissionais, pedidos de agendamento, histórico, fidelidade e comprovantes.
+- **Roger's Barber — ADM:** ambiente restrito para proprietário, administradores autorizados e barbeiros, com permissões diferentes por função.
+
+As interfaces e permissões são separadas. O backend e os dados operacionais são compartilhados, com autorização aplicada no servidor — nunca apenas escondendo botões na interface.
+
+## 2. Identidade visual obrigatória — Black Gold Luxury
+
+A identidade premium é requisito estrutural do produto, não uma camada decorativa opcional.
+
+### Paleta e materiais
+
+- Preto profundo como base.
+- Dourado metálico para destaque, estados importantes e detalhes de marca.
+- Aço escovado e superfícies escuras texturizadas como materiais de apoio.
+- Reflexos, sombras, relevos e iluminação dourada com uso controlado.
+- Contraste alto e estados de foco/seleção claramente legíveis.
+
+Evitar aparência genérica, excesso de brilho, dourado chapado em toda a tela ou painéis com efeito de vidro como linguagem dominante.
+
+### Brasão e imagens
+
+- O brasão oficial RB aprovado é a referência principal da marca: escudo preto e dourado, coroa, monograma RB, tesoura e navalha, ornamentos e assinatura ROGER'S BARBER.
+- Criar versões de uso: brasão completo, versão compacta RB para ícone e versões monocromáticas para fundos e tamanhos reduzidos.
+- A abertura cinematográfica deve apresentar o brasão em 3D, com luz/reflexos dourados, profundidade e partículas discretas; incluir opção PULAR. Aberturas seguintes devem ser rápidas.
+- Usar imagens cinematográficas de alta qualidade para categorias de serviços e especialidades dos barbeiros. A imagem do profissional pode representar sua especialidade; não exigir retrato individual.
+- Não substituir o brasão aprovado por um logotipo genérico nem usar imagens provisórias como se fossem assets finais.
+- Registrar origem, licença, créditos e variantes de cada asset antes de publicação.
+
+### Tipografia
+
+- Sistema tipográfico premium com uma família de destaque elegante e marcante para títulos e uma família altamente legível para textos, formulários e dados.
+- Números, preços, horários e indicadores devem ter leitura rápida e alinhamento consistente.
+- Testar pesos, espaçamento e escalas em telas pequenas; não sacrificar legibilidade por estilo.
+- Só incorporar fontes com licença compatível com distribuição comercial e registrar a licença no repositório.
+
+### Ícones
+
+- Conjunto coerente de ícones personalizados ou de uma biblioteca consistente, com desenho refinado e linguagem visual uniforme.
+- Dourado para ações e destaques; tons neutros para informação secundária; estados de alerta e erro devem continuar distinguíveis sem depender apenas da cor.
+- Evitar misturar estilos, espessuras de traço ou ícones emoji como substitutos da iconografia do produto.
+
+### Movimento e som
+
+- Animações cinematográficas nos momentos especiais e transições suaves nas tarefas cotidianas.
+- Microinterações refinadas em botões, seleções, confirmações e estados de carregamento.
+- Efeitos sonoros opcionais: abertura metálica do brasão, confirmações discretas, conclusão de atendimento e alertas administrativos.
+- Controles de volume/silêncio, respeito ao modo silencioso e às preferências do dispositivo.
+- Opção de reduzir movimento e otimização para aparelhos modestos, incluindo Moto E20.
+
+## 3. Experiência do cliente
+
+- Tela inicial com brasão, boas-vindas, ação principal **AGENDAR HORÁRIO**, profissionais em destaque, serviços populares, próximo agendamento e ofertas/fidelidade.
+- Fluxo de agendamento: escolher serviços, escolher profissional específico ou qualquer profissional disponível, selecionar data em calendário visual e escolher horário disponível em cartões.
+- Mostrar indisponibilidades e estados de solicitação pendente/confirmada com clareza.
+- Um pedido só se torna reserva confirmada após aprovação do ADM ou barbeiro responsável.
+- Serviços combinados devem somar duração e preço e validar a habilitação e disponibilidade do profissional.
+- Histórico, comprovantes, avaliações após atendimento concluído, perfil, pontos, indicações e preferências de lembretes.
+- Cancelamento e reagendamento são solicitações sujeitas às regras e à decisão configuradas pela administração.
+
+## 4. Experiência da equipe
+
+- Contas de barbeiros e administradores são provisionadas por proprietário ou pessoa autorizada; não há cadastro público de equipe.
+- Proprietário possui controle integral e proteção reforçada. Administradores recebem permissões configuráveis, limitadas pelo proprietário.
+- Barbeiro acessa sua agenda, solicitações autorizadas, atendimentos, registros de recebimento e consumo de materiais permitido; não acessa o financeiro geral nem altera preços, descontos, comissões ou regras financeiras.
+- Painel administrativo gerencia agenda, catálogo, equipe, clientes, promoções, fidelidade, estoque, relatórios, auditoria e configurações conforme a função.
+
+## 5. Regras de negócio essenciais
+
+- Estados de agendamento: solicitado/pendente, aprovado/confirmado, recusado, alteração sugerida, cancelamento solicitado e concluído, conforme fluxo definido.
+- Aprovação deve validar disponibilidade de forma atômica no backend para impedir dupla reserva.
+- Não liberar automaticamente um horário confirmado apenas porque o horário passou; liberar somente após conclusão, cancelamento ou ação autorizada.
+- Notificar a equipe quando houver novo pedido. Notificar o cliente da confirmação somente após aprovação. Outros avisos ao cliente respeitam as preferências e autorizações definidas.
+- Pagamentos aceitos: PIX antecipado, PIX na hora, dinheiro, débito e crédito. Pagamento antecipado é opcional.
+- Não há comissão de barbeiros. Valores e regras financeiras são definidos pela administração.
+- Comprovante digital após pagamento confirmado, com identificação da barbearia, cliente, serviços, profissional, valores, forma, data/hora e identificador.
+- Fidelidade, indicações, promoções, cancelamentos e lembretes usam regras configuráveis; não fixar valores ou percentuais sem decisão do proprietário.
+
+## 6. Segurança e privacidade
+
+- Autenticação e autorização por função verificadas no backend.
+- Conta do proprietário protegida contra exclusão, desativação ou tomada por ADM/barbeiro; operações críticas exigem autenticação adicional e auditoria.
+- Biometria opcional usa os mecanismos seguros do sistema operacional; o app não coleta nem armazena dados biométricos brutos.
+- Senhas nunca são armazenadas em texto puro.
+- Dados pessoais e financeiros não devem aparecer em logs públicos, commits, exemplos ou capturas.
+- Backup automático diário e backup manual administrativo, com histórico e recuperação protegida.
+- O endereço comercial aparece somente no rodapé, configurável pelo ADM; não solicitar localização automática do cliente.
+- WhatsApp e endereço são dados configuráveis no painel administrativo.
+
+## 7. Diretrizes técnicas e de qualidade
+
+A tecnologia definitiva ainda será escolhida antes da implementação do aplicativo. A arquitetura deve permitir dois clientes separados, backend compartilhado, autenticação, armazenamento de mídia, notificações, auditoria e regras de acesso no servidor.
+
+- Não acoplar regras de negócio à interface.
+- Modelar permissões e transições de estado explicitamente.
+- Evitar duplicação entre os dois aplicativos sem misturar suas experiências ou permissões.
+- Validar concorrência de agendamentos, integridade financeira, recuperação de backup e isolamento de dados.
+- Testar legibilidade, navegação, desempenho e animações em Android de entrada e planejar compatibilidade iOS.
+- Preservar decisões aprovadas; não remover funcionalidades existentes sem autorização.
+
+## 8. Estrutura de assets planejada
+
+Quando os arquivos finais forem incorporados, manter uma organização previsível:
+
+- `assets/brand/` — brasão, monograma, variações e regras de uso.
+- `assets/images/services/` — imagens cinematográficas dos serviços.
+- `assets/images/specialties/` — imagens temáticas das especialidades.
+- `assets/icons/` — iconografia da marca.
+- `assets/audio/` — efeitos sonoros opcionais.
+- `assets/fonts/` — fontes licenciadas e respectivos arquivos de licença.
+
+Os diretórios e assets binários serão adicionados quando os arquivos finais aprovados estiverem disponíveis. Não criar imagens fictícias nem substituir a referência oficial por placeholders.
+
+## 9. Decisões técnicas ainda pendentes
+
+Antes de gerar o esqueleto executável, confirmar a stack de cada aplicativo e do backend, estratégia de hospedagem, autenticação, custos/limites, distribuição Android/iOS e processo de publicação. A arquitetura deste documento é independente de fornecedor para permitir essa decisão sem retrabalho.
