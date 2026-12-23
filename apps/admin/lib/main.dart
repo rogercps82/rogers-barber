@@ -152,7 +152,7 @@ class _DemoManagerPageState extends State<DemoManagerPage> {
                 title: Text(service.name),
                 subtitle: Text('${service.durationMinutes} minutos'),
                 trailing: Text(
-                  'R$ ${service.illustrativePrice.toStringAsFixed(2).replaceAll('.', ',')}',
+                  'R\$ ${service.illustrativePrice.toStringAsFixed(2).replaceAll('.', ',')}',
                   style: const TextStyle(color: BlackGoldTheme.gold),
                 ),
               ),
