@@ -266,12 +266,20 @@ class LuxuryIntro extends StatefulWidget {
 
 class _LuxuryIntroState extends State<LuxuryIntro> {
   bool visible = true;
+  bool checkedMotion = false;
+  void dismiss() { if (mounted) setState(() => visible = false); }
   @override
   void initState() {
     super.initState();
-    Future<void>.delayed(const Duration(milliseconds: 1650), () {
-      if (mounted) setState(() => visible = false);
-    });
+    Future<void>.delayed(const Duration(milliseconds: 1650), dismiss);
+  }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!checkedMotion) {
+      checkedMotion = true;
+      if (MediaQuery.of(context).disableAnimations) visible = false;
+    }
   }
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
@@ -279,13 +287,14 @@ class _LuxuryIntroState extends State<LuxuryIntro> {
     switchInCurve: Curves.easeOutCubic,
     switchOutCurve: Curves.easeInCubic,
     child: visible
-      ? const _LuxurySplash(key: ValueKey('intro'))
+      ? _LuxurySplash(key: const ValueKey('intro'), onSkip: dismiss)
       : KeyedSubtree(key: const ValueKey('app'), child: widget.child),
   );
 }
 
 class _LuxurySplash extends StatelessWidget {
-  const _LuxurySplash({super.key});
+  const _LuxurySplash({super.key, required this.onSkip});
+  final VoidCallback onSkip;
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: Luxury.black,
@@ -305,6 +314,9 @@ class _LuxurySplash extends StatelessWidget {
       const SizedBox(height: 28),
       SizedBox(width: 72, child: LinearProgressIndicator(
         minHeight: 2, backgroundColor: Luxury.line, color: Luxury.gold)),
+      const SizedBox(height: 14),
+      TextButton(onPressed: onSkip, child: const Text('PULAR INTRODUÇÃO',
+        style: TextStyle(color: Luxury.muted, fontSize: 9, letterSpacing: 1.2))),
     ])),
   );
 }
