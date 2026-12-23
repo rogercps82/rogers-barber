@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:roger_barber_core/roger_barber_core.dart';
 
-void main() => runApp(const RogerBarberClientsApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SupabaseConfig.initialize();
+  runApp(const RogerBarberClientsApp());
+}
 
 class RogerBarberClientsApp extends StatelessWidget {
   const RogerBarberClientsApp({super.key});
