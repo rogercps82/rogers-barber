@@ -162,7 +162,25 @@ Os diretórios e assets binários serão adicionados quando os arquivos finais a
 
 ### Backend
 
-A tecnologia do backend, banco de dados, autenticação, armazenamento de imagens/áudio, notificações, backups, custos/limites e hospedagem ainda serão avaliados antes da implementação. A autorização e as regras críticas — especialmente aprovação de reservas, concorrência de horários e operações financeiras — devem ser aplicadas no servidor.
+**Backend selecionado: Supabase, com PostgreSQL**, compartilhado pelos aplicativos Clientes e ADM. A escolha atende ao modelo relacional da barbearia (clientes, equipe, serviços, agenda, reservas, pagamentos, estoque, fidelidade e auditoria) e oferece integração oficial com Flutter.
+
+Componentes previstos:
+- **PostgreSQL:** fonte central dos dados, relacionamentos, restrições, transações e relatórios.
+- **Supabase Auth:** autenticação de clientes e equipe. O cadastro público cria exclusivamente perfis de cliente; contas de equipe são provisionadas por fluxo administrativo protegido.
+- **Row Level Security (RLS):** políticas de acesso aplicadas no banco, com privilégio mínimo e isolamento por função. Não confiar apenas em controles visuais dos aplicativos.
+- **Supabase Storage:** imagens de serviços/especialidades, brasão, comprovantes e arquivos autorizados, com buckets privados quando houver dados pessoais.
+- **Edge Functions e funções SQL/RPC:** operações privilegiadas e regras de negócio no servidor. Aprovação de agendamento deve usar transação e restrições para impedir dupla reserva; pagamentos, permissões, restauração e auditoria também são validados no backend.
+- **Notificações push:** integração planejada com Firebase Cloud Messaging (FCM) ou serviço equivalente; credenciais administrativas permanecem exclusivamente no servidor.
+- **Flutter:** integração pelo SDK oficial `supabase_flutter`. Nunca distribuir chave `service_role`, senhas de banco ou segredos nos APKs/arquivos iOS.
+
+#### Plano, custo e backups
+- O plano Free pode ser usado apenas para protótipos e testes: não oferece backup automático diário e projetos podem ser pausados após uma semana de inatividade.
+- Para produção com backup automático diário, planejar o **Supabase Pro, a partir de US$ 25/mês por projeto**, sujeito a uso, câmbio, impostos e alterações de preço. A retenção diária informada para Pro é de 7 dias.
+- O backup diário gerenciado do banco não substitui cópia independente dos arquivos do Storage. Projetar exportação/cópia externa de mídia e backups adicionais, com verificação de integridade e testes de restauração.
+- O custo de recuperação ponto no tempo (PITR) é adicional e não será ativado sem avaliar necessidade e orçamento.
+- O painel administrativo do Supabase não deve ser acessível a barbeiros ou clientes; somente o proprietário e operadores técnicos estritamente autorizados.
+
+A seleção tecnológica está registrada, mas **nenhum projeto Supabase foi criado ou conectado ainda**. A criação exigirá a conta do proprietário e a configuração segura do projeto. Antes de produção, validar políticas RLS, concorrência de reservas, isolamento entre perfis, cópias externas, restauração e custos reais.
 
 ### Qualidade e entrega
 
