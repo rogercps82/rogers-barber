@@ -151,13 +151,11 @@ class LuxuryHero extends StatelessWidget {
   final String title, description, actionLabel;
   final VoidCallback onAction;
 
-  static const imageUrl = 'https://images.unsplash.com/photo-1792523227995-9ac04cf1d94d?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=78&w=1400';
-
   @override
   Widget build(BuildContext context) => ClipRRect(
     borderRadius: BorderRadius.circular(22),
     child: SizedBox(height: 270, child: Stack(fit: StackFit.expand, children: [
-      Image.network(imageUrl, fit: BoxFit.cover,
+      Image.asset('packages/roger_barber_core/assets/images/hero_barbershop.webp', fit: BoxFit.cover,
         errorBuilder: (_, __, ___) => Container(
           decoration: const BoxDecoration(gradient: LinearGradient(
             colors: [Color(0xFF3A2C18), Luxury.black],
