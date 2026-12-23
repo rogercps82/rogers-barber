@@ -83,18 +83,50 @@ Evitar aparência genérica, excesso de brilho, dourado chapado em toda a tela o
 - Comprovante digital após pagamento confirmado, com identificação da barbearia, cliente, serviços, profissional, valores, forma, data/hora e identificador.
 - Fidelidade, indicações, promoções, cancelamentos e lembretes usam regras configuráveis; não fixar valores ou percentuais sem decisão do proprietário.
 
-## 6. Segurança e privacidade
+## 6. Segurança, auditoria e proteção da conta
 
 - Autenticação e autorização por função verificadas no backend.
 - Conta do proprietário protegida contra exclusão, desativação ou tomada por ADM/barbeiro; operações críticas exigem autenticação adicional e auditoria.
 - Biometria opcional usa os mecanismos seguros do sistema operacional; o app não coleta nem armazena dados biométricos brutos.
-- Senhas nunca são armazenadas em texto puro.
+- Senhas nunca são armazenadas em texto puro; usar mecanismo moderno de hash de senha com salt e parâmetros adequados.
+- Aplicar privilégio mínimo, sessões individuais, expiração/revogação de sessão e validação de autorização em cada operação sensível.
+- Proteger dados em trânsito com TLS e dados armazenados com criptografia apropriada, conforme capacidades do backend e do provedor escolhido.
+- Não registrar senhas, tokens, dados completos de pagamento ou informações pessoais desnecessárias em logs.
 - Dados pessoais e financeiros não devem aparecer em logs públicos, commits, exemplos ou capturas.
-- Backup automático diário e backup manual administrativo, com histórico e recuperação protegida.
+- Registrar trilha de auditoria para autenticações, falhas de acesso, alterações de permissões, mudanças de preço/configuração, operações financeiras, gestão de equipe, exportações, backups e restaurações.
+- Cada evento de auditoria deve registrar, quando aplicável: ator/conta, ação, recurso afetado, data/hora do servidor, resultado e identificador de correlação. Evitar armazenar segredos ou conteúdo pessoal excessivo.
+- A trilha de auditoria deve ter acesso restrito, proteção contra alteração/exclusão por usuários comuns e retenção configurável conforme requisitos legais e operacionais.
+- Operações críticas devem exigir confirmação explícita e, quando aplicável, reautenticação; apresentar claramente o que será alterado antes da confirmação.
+- Exclusões de registros importantes devem priorizar arquivamento/soft delete e possibilidade de recuperação, em vez de remoção física imediata. Exceções e prazos de retenção serão definidos conforme obrigações legais.
 - O endereço comercial aparece somente no rodapé, configurável pelo ADM; não solicitar localização automática do cliente.
 - WhatsApp e endereço são dados configuráveis no painel administrativo.
 
-## 7. Diretrizes técnicas e de qualidade
+## 7. Política de backup e recuperação
+
+### Rotina de backup
+
+- Executar backup automático diário do conjunto de dados operacionais e configurações necessárias à recuperação do serviço.
+- Disponibilizar ao proprietário/ADM autorizado a opção de iniciar backup manual sob demanda.
+- O backup manual deve apresentar estado da operação (solicitado, em andamento, concluído ou falhou), horário, escopo e resultado; não informar sucesso antes da confirmação do backend.
+- Manter histórico consultável de execuções, incluindo data/hora, tipo (automático ou manual), resultado, tamanho quando disponível e identificador da cópia.
+- Definir retenção e quantidade de cópias somente após avaliar custos, volume e exigências legais; não fixar prazo ou limite sem essa decisão.
+- Armazenar cópias separadas do ambiente principal, com acesso restrito e criptografia em trânsito e repouso. Credenciais/chaves de backup não podem ficar no aplicativo nem no repositório público.
+- Proteger cópias contra alteração ou exclusão indevida; avaliar versionamento, retenção imutável ou mecanismo equivalente oferecido pelo provedor escolhido.
+- Backups devem abranger dados, configurações e metadados essenciais; arquivos de mídia devem ter política própria de cópia e verificação de integridade.
+- Nunca incluir segredos de infraestrutura ou credenciais exportadas em arquivos de backup acessíveis ao cliente.
+
+### Recuperação e restauração
+
+- Permitir que somente o proprietário ou função explicitamente autorizada solicite restauração.
+- Antes de restaurar, exigir reautenticação/confirmacão reforçada, exibir a cópia selecionada, data, escopo e impacto esperado.
+- Criar uma cópia de segurança do estado atual antes de iniciar restauração, sempre que tecnicamente possível.
+- Executar restauração de forma controlada, validando integridade, compatibilidade de versão e consistência referencial antes de liberar o sistema.
+- Registrar início, responsável, origem, resultado e eventuais falhas da restauração na auditoria.
+- Não sobrescrever silenciosamente dados mais recentes; apresentar o impacto e exigir confirmação explícita.
+- Testar periodicamente restaurações em ambiente isolado, sem afetar dados de produção.
+- Definir objetivos de recuperação (RPO/RTO), frequência de testes e retenção após escolha do backend e avaliação de custos. Não prometer recuperação instantânea ou perda zero de dados sem validação técnica.
+
+## 8. Diretrizes técnicas e de qualidade
 
 A tecnologia de interface escolhida é **Flutter (Dart)** para os dois aplicativos, compartilhando uma única base de código multiplataforma para Android e iOS. Serão dois aplicativos/produtos separados — Clientes e ADM — com identidade, navegação, permissões e distribuição próprias, mas com componentes visuais e lógica comum reutilizáveis quando apropriado. O backend será compartilhado e independente dos aplicativos; sua tecnologia e hospedagem serão definidas em uma etapa própria.
 
@@ -105,7 +137,7 @@ A tecnologia de interface escolhida é **Flutter (Dart)** para os dois aplicativ
 - Testar legibilidade, navegação, desempenho e animações em Android de entrada e planejar compatibilidade iOS.
 - Preservar decisões aprovadas; não remover funcionalidades existentes sem autorização.
 
-## 8. Estrutura de assets planejada
+## 9. Estrutura de assets planejada
 
 Quando os arquivos finais forem incorporados, manter uma organização previsível:
 
@@ -118,7 +150,7 @@ Quando os arquivos finais forem incorporados, manter uma organização previsív
 
 Os diretórios e assets binários serão adicionados quando os arquivos finais aprovados estiverem disponíveis. Não criar imagens fictícias nem substituir a referência oficial por placeholders.
 
-## 9. Stack escolhida e decisões pendentes
+## 10. Stack escolhida e decisões pendentes
 
 ### Aplicativos
 
