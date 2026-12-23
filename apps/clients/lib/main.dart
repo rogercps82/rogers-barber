@@ -13,7 +13,7 @@ class RogerBarberClientsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: "Roger's Barber — Clientes", debugShowCheckedModeBanner: false,
-    theme: Luxury.theme, home: const ClientShell());
+    theme: Luxury.theme, home: const LuxuryIntro(child: ClientShell()));
 }
 
 class ClientShell extends StatefulWidget {
