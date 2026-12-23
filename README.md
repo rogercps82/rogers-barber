@@ -8,9 +8,9 @@ Protótipo comercial com dois aplicativos Flutter independentes:
 
 ## Estado atual
 
-A fundação inicial contém os dois pontos de entrada Flutter, tema Black Gold Luxury, catálogo ilustrativo e editor local de amostras de clientes no ADM.
+A fundação contém os dois pontos de entrada Flutter, tema Black Gold Luxury, catálogo ilustrativo e editor local de amostras de clientes no ADM. Os registros de clientes de demonstração são salvos localmente no dispositivo do ADM usando SharedPreferences e restaurados ao reabrir o app.
 
-Os registros atuais ficam somente em memória durante a execução. Persistência, autenticação, backend, agenda completa, sincronização entre aplicativos e distribuição ainda não foram implementados. Não é um APK pronto para instalação.
+Esta persistência é local ao aplicativo/dispositivo: ainda não sincroniza automaticamente com o app Clientes nem entre aparelhos. Os dados podem ser apagados se o armazenamento do app for limpo ou se o aplicativo for desinstalado. Autenticação, backend, agenda completa, sincronização e distribuição ainda não foram implementados. Não é um APK pronto para instalação.
 
 Todos os dados e operações são fictícios. Não há processamento real de pagamentos nem envio de mensagens ou notificações.
 
