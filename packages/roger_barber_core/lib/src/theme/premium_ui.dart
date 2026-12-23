@@ -94,8 +94,16 @@ class BrandMark extends StatelessWidget {
       ),
       boxShadow: [BoxShadow(color: Luxury.gold.withValues(alpha: .18), blurRadius: 18)],
     ),
-    child: Icon(compact ? Icons.content_cut_rounded : Icons.shield_outlined,
-      color: Luxury.black, size: size * .58),
+    child: compact
+      ? Icon(Icons.content_cut_rounded, color: Luxury.black, size: size * .58)
+      : Stack(alignment: Alignment.center, children: [
+          Icon(Icons.shield_rounded, color: Luxury.black, size: size * .82),
+          Positioned(top: size * .15, child: Icon(Icons.workspace_premium_rounded,
+            color: const Color(0xFF8B6428), size: size * .20)),
+          Positioned(top: size * .36, child: Text('RB', style: TextStyle(
+            color: const Color(0xFF8B6428), fontSize: size * .22,
+            fontWeight: FontWeight.w900, letterSpacing: -.8))),
+        ]),
   );
 }
 
@@ -246,5 +254,57 @@ class AnimatedPage extends StatelessWidget {
     curve: Curves.easeOutCubic,
     builder: (_, value, _) => Opacity(opacity: value,
       child: Transform.translate(offset: Offset(0, 12 * (1 - value)), child: child)),
+  );
+}
+
+class LuxuryIntro extends StatefulWidget {
+  const LuxuryIntro({super.key, required this.child});
+  final Widget child;
+  @override
+  State<LuxuryIntro> createState() => _LuxuryIntroState();
+}
+
+class _LuxuryIntroState extends State<LuxuryIntro> {
+  bool visible = true;
+  @override
+  void initState() {
+    super.initState();
+    Future<void>.delayed(const Duration(milliseconds: 1650), () {
+      if (mounted) setState(() => visible = false);
+    });
+  }
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: const Duration(milliseconds: 520),
+    switchInCurve: Curves.easeOutCubic,
+    switchOutCurve: Curves.easeInCubic,
+    child: visible
+      ? const _LuxurySplash(key: ValueKey('intro'))
+      : KeyedSubtree(key: const ValueKey('app'), child: widget.child),
+  );
+}
+
+class _LuxurySplash extends StatelessWidget {
+  const _LuxurySplash({super.key});
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Luxury.black,
+    body: Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+      TweenAnimationBuilder<double>(
+        tween: Tween(begin: .68, end: 1), duration: const Duration(milliseconds: 900),
+        curve: Curves.elasticOut,
+        builder: (_, value, child) => Transform.scale(scale: value, child: child),
+        child: const BrandMark(size: 96),
+      ),
+      const SizedBox(height: 22),
+      Text("ROGER'S BARBER", style: GoogleFonts.cinzel(fontSize: 23,
+        color: Luxury.goldBright, fontWeight: FontWeight.w700, letterSpacing: 2.1)),
+      const SizedBox(height: 8),
+      const Text('BLACK GOLD LUXURY EXPERIENCE', style: TextStyle(
+        color: Luxury.muted, fontSize: 8, letterSpacing: 2.4, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 28),
+      SizedBox(width: 72, child: LinearProgressIndicator(
+        minHeight: 2, backgroundColor: Luxury.line, color: Luxury.gold)),
+    ])),
   );
 }
