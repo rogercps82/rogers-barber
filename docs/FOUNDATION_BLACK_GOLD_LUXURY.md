@@ -182,6 +182,17 @@ Os diretórios e assets binários serão adicionados quando os arquivos finais a
 - **Flutter:** integração por `supabase_flutter`. Nunca distribuir chaves privilegiadas, senhas de banco ou segredos nos aplicativos.
 - **Notificações:** demonstrar visualmente notificações com dados simulados; não configurar serviços que possam gerar cobrança sem autorização.
 
+### Dados de demonstração editáveis
+
+- Disponibilizar uma área de demonstração nos dois aplicativos, com registros inteiramente fictícios e identificados visualmente como **DEMONSTRAÇÃO**.
+- Permitir ao proprietário/ADM inserir, editar e excluir amostras de clientes, barbeiros, especialidades, serviços, horários, solicitações de agendamento, atendimentos, pagamentos simulados, produtos de estoque, promoções e movimentações demonstrativas.
+- Incluir um conjunto inicial de dados fictícios para apresentar os principais fluxos, sem obrigar o usuário a manter os exemplos: clientes e profissionais de teste, serviços e preços ilustrativos, agendas, pedidos pendentes/aprovados/recusados, histórico, pontos, estoque e relatórios.
+- Permitir restaurar os dados de demonstração ao estado inicial ou limpar a demonstração, com confirmação antes de apagar alterações feitas pelo usuário.
+- Separar os dados de demonstração dos dados de qualquer futura operação real por ambiente/base de dados distintos; nunca converter amostras em cadastros reais automaticamente.
+- Não usar nomes, telefones, e-mails, documentos, fotos ou dados de pessoas reais sem autorização. Telefones e e-mails de exemplo devem ser claramente fictícios e não encaminhar mensagens ou notificações reais.
+- Pagamentos, comprovantes, notificações, relatórios e auditoria do modo demonstração devem ser simulados e identificados como tal; não processar PIX/cartões nem gerar cobranças.
+- O usuário poderá personalizar os exemplos durante a apresentação, testar cenários e reiniciar a demonstração sem afetar o código-fonte ou configurações do produto.
+
 ### Quando houver comprador ou autorização para produção
 
 Só então avaliar plano pago, hospedagem, domínio, notificações reais, armazenamento de mídia, backups externos, monitoramento, suporte e requisitos legais. Apresentar estimativa atualizada de custos e obter autorização explícita antes de contratar ou ativar qualquer serviço faturável. A migração deve preservar o modelo de dados e as regras de negócio, sem exigir reconstrução dos aplicativos.
