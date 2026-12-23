@@ -108,7 +108,6 @@ class AdminDashboard extends StatelessWidget {
     const SizedBox(height: 18),
     const DemoNotice(),
   ]));
-  static void _noop() {}
 }
 
 class ClientsManager extends StatelessWidget {
