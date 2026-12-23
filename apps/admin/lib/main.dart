@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:roger_barber_core/roger_barber_core.dart';
 
-void main() => runApp(const RogerBarberAdminApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final data = await DemoDataController.load();
+  runApp(RogerBarberAdminApp(data: data));
+}
 
 class RogerBarberAdminApp extends StatelessWidget {
-  const RogerBarberAdminApp({super.key});
+  const RogerBarberAdminApp({required this.data, super.key});
+
+  final DemoDataController data;
 
   @override
   Widget build(BuildContext context) {
@@ -12,25 +18,26 @@ class RogerBarberAdminApp extends StatelessWidget {
       title: "Roger's Barber — ADM",
       debugShowCheckedModeBanner: false,
       theme: BlackGoldTheme.dark,
-      home: const DemoManagerPage(),
+      home: DemoManagerPage(data: data),
     );
   }
 }
 
 class DemoManagerPage extends StatefulWidget {
-  const DemoManagerPage({super.key});
+  const DemoManagerPage({required this.data, super.key});
+
+  final DemoDataController data;
 
   @override
   State<DemoManagerPage> createState() => _DemoManagerPageState();
 }
 
 class _DemoManagerPageState extends State<DemoManagerPage> {
-  late final DemoDataController data;
+  DemoDataController get data => widget.data;
 
   @override
   void initState() {
     super.initState();
-    data = DemoDataController();
     data.addListener(_refresh);
   }
 
@@ -84,7 +91,8 @@ class _DemoManagerPageState extends State<DemoManagerPage> {
                   )),
           const SizedBox(height: 6),
           const Text(
-            'Cadastros fictícios locais. Nenhuma mensagem ou cobrança real é enviada.',
+            'Cadastros fictícios salvos neste dispositivo. '
+            'Nenhuma mensagem ou cobrança real é enviada.',
             style: TextStyle(color: BlackGoldTheme.secondaryText),
           ),
           const SizedBox(height: 20),
@@ -92,7 +100,10 @@ class _DemoManagerPageState extends State<DemoManagerPage> {
             children: [
               Expanded(child: _metric('CLIENTES', '${data.clients.length}')),
               const SizedBox(width: 10),
-              Expanded(child: _metric('SERVIÇOS', '${DemoDataController.services.length}')),
+              Expanded(child: _metric(
+                'SERVIÇOS',
+                '${DemoDataController.services.length}',
+              )),
             ],
           ),
           const SizedBox(height: 20),
@@ -156,9 +167,16 @@ class _DemoManagerPageState extends State<DemoManagerPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: const TextStyle(color: BlackGoldTheme.secondaryText, fontSize: 11)),
+              Text(label, style: const TextStyle(
+                color: BlackGoldTheme.secondaryText,
+                fontSize: 11,
+              )),
               const SizedBox(height: 8),
-              Text(value, style: const TextStyle(color: BlackGoldTheme.gold, fontSize: 26, fontWeight: FontWeight.bold)),
+              Text(value, style: const TextStyle(
+                color: BlackGoldTheme.gold,
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+              )),
             ],
           ),
         ),
@@ -170,7 +188,10 @@ class _DemoManagerPageState extends State<DemoManagerPage> {
   }
 
   Future<void> _editClient(DemoClient client) async {
-    final name = await _clientNameDialog('Editar cliente', initial: client.name);
+    final name = await _clientNameDialog(
+      'Editar cliente',
+      initial: client.name,
+    );
     if (name != null) data.updateClient(client.id, name: name);
   }
 
@@ -206,7 +227,9 @@ class _DemoManagerPageState extends State<DemoManagerPage> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Restaurar exemplos?'),
-        content: const Text('As alterações feitas nesta sessão de demonstração serão perdidas.'),
+        content: const Text(
+          'As alterações feitas nos cadastros desta demonstração serão perdidas.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -219,6 +242,6 @@ class _DemoManagerPageState extends State<DemoManagerPage> {
         ],
       ),
     );
-    if (confirmed == true) data.resetDemo();
+    if (confirmed == true) await data.resetDemo();
   }
 }
