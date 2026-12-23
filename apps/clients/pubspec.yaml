@@ -1,0 +1,17 @@
+name: rogers_barber_clients
+description: Roger's Barber — aplicativo de demonstração para clientes.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  roger_barber_core:
+    path: ../../packages/roger_barber_core
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
+  uses-material-design: true
