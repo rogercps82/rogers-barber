@@ -1,4 +1,8 @@
+import 'dart:async';
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 @immutable
 class DemoClient {
@@ -22,6 +26,20 @@ class DemoClient {
       isArchived: isArchived ?? this.isArchived,
     );
   }
+
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'name': name,
+        'contactLabel': contactLabel,
+        'isArchived': isArchived,
+      };
+
+  factory DemoClient.fromJson(Map<String, dynamic> json) => DemoClient(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        contactLabel: json['contactLabel'] as String,
+        isArchived: json['isArchived'] as bool? ?? false,
+      );
 }
 
 @immutable
@@ -40,7 +58,9 @@ class DemoService {
 }
 
 class DemoDataController extends ChangeNotifier {
-  DemoDataController() : _clients = List<DemoClient>.of(_initialClients);
+  DemoDataController._(this._preferences, this._clients);
+
+  static const _storageKey = 'rogers_barber_demo_clients_v1';
 
   static const _initialClients = <DemoClient>[
     DemoClient(
@@ -76,10 +96,43 @@ class DemoDataController extends ChangeNotifier {
     ),
   ];
 
+  static Future<DemoDataController> load() async {
+    final preferences = await SharedPreferences.getInstance();
+    final saved = preferences.getString(_storageKey);
+    var clients = List<DemoClient>.of(_initialClients);
+
+    if (saved != null) {
+      try {
+        final decoded = jsonDecode(saved) as List<dynamic>;
+        clients = decoded
+            .map((item) => DemoClient.fromJson(
+                  Map<String, dynamic>.from(item as Map),
+                ))
+            .toList();
+      } on FormatException {
+        // Dados corrompidos: mantém o conjunto inicial seguro.
+        clients = List<DemoClient>.of(_initialClients);
+      } on TypeError {
+        clients = List<DemoClient>.of(_initialClients);
+      } catch (_) {
+        clients = List<DemoClient>.of(_initialClients);
+      }
+    } else {
+      await preferences.setString(
+        _storageKey,
+        jsonEncode(_initialClients.map((client) => client.toJson()).toList()),
+      );
+    }
+
+    return DemoDataController._(preferences, clients);
+  }
+
+  final SharedPreferences _preferences;
+  List<DemoClient> _clients;
+  Future<void> _pendingWrite = Future<void>.value();
+
   List<DemoClient> get clients =>
       List.unmodifiable(_clients.where((client) => !client.isArchived));
-
-  List<DemoClient> _clients;
 
   void addClient({required String name}) {
     final normalized = name.trim();
@@ -92,27 +145,39 @@ class DemoDataController extends ChangeNotifier {
         contactLabel: 'Contato fictício — não funcional',
       ),
     ];
-    notifyListeners();
+    _changed();
   }
 
   void updateClient(String id, {required String name}) {
     final normalized = name.trim();
     if (normalized.isEmpty) return;
     _clients = _clients
-        .map((client) => client.id == id ? client.copyWith(name: normalized) : client)
+        .map((client) =>
+            client.id == id ? client.copyWith(name: normalized) : client)
         .toList();
-    notifyListeners();
+    _changed();
   }
 
   void archiveClient(String id) {
     _clients = _clients
-        .map((client) => client.id == id ? client.copyWith(isArchived: true) : client)
+        .map((client) =>
+            client.id == id ? client.copyWith(isArchived: true) : client)
         .toList();
-    notifyListeners();
+    _changed();
   }
 
-  void resetDemo() {
+  Future<void> resetDemo() async {
     _clients = List<DemoClient>.of(_initialClients);
+    _changed();
+    await _pendingWrite;
+  }
+
+  void _changed() {
     notifyListeners();
+    final snapshot =
+        jsonEncode(_clients.map((client) => client.toJson()).toList());
+    _pendingWrite = _pendingWrite.then(
+      (_) => _preferences.setString(_storageKey, snapshot),
+    );
   }
 }
