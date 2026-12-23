@@ -252,7 +252,7 @@ class AnimatedPage extends StatelessWidget {
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
     tween: Tween(begin: .96, end: 1), duration: const Duration(milliseconds: 360),
     curve: Curves.easeOutCubic,
-    builder: (context, value, animationChild) => Opacity(opacity: value,
+    builder: (context, value, _) => Opacity(opacity: value,
       child: Transform.translate(offset: Offset(0, 12 * (1 - value)), child: this.child)),
   );
 }
