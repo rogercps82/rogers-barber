@@ -3,6 +3,7 @@ import 'package:roger_barber_core/roger_barber_core.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SupabaseConfig.initialize();
   final data = await DemoDataController.load();
   runApp(RogerBarberAdminApp(data: data));
 }
