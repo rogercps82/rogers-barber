@@ -114,8 +114,8 @@ class _FeatureCard extends StatelessWidget {
 }
 
 class ServiceCard extends StatelessWidget {
-  const ServiceCard({super.key, required this.icon, required this.name, required this.detail, required this.price});
-  final IconData icon; final String name, detail, price;
+  const ServiceCard({super.key, required this.icon, required this.name, required this.detail, required this.price, this.imageUrl});
+  final IconData icon; final String name, detail, price; final String? imageUrl;
   @override
   Widget build(BuildContext context) => Container(padding: const EdgeInsets.all(13),
     decoration: BoxDecoration(color: Luxury.panel, borderRadius: BorderRadius.circular(15),
@@ -123,7 +123,7 @@ class ServiceCard extends StatelessWidget {
     child: Row(children: [
       Container(width: 46, height: 46, decoration: BoxDecoration(
         gradient: const LinearGradient(colors: [Color(0xFF4B391F), Color(0xFF211B12)]),
-        borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: Luxury.goldBright, size: 23)),
+        borderRadius: BorderRadius.circular(13)), child: imageUrl == null ? Icon(icon, color: Luxury.goldBright, size: 23) : ClipRRect(borderRadius: BorderRadius.circular(13), child: Image.network(imageUrl!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Icon(icon, color: Luxury.goldBright, size: 23)))),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
