@@ -10,3 +10,7 @@ dependencies:
   google_fonts: ^6.2.1
   shared_preferences: ^2.3.2
   supabase_flutter: ^2.0.0
+
+flutter:
+  assets:
+    - assets/images/hero_barbershop.webp
