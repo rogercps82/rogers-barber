@@ -76,9 +76,9 @@ class AdminDashboard extends StatelessWidget {
     Text('Gestão com\nelegância e precisão.', style: GoogleFonts.cinzel(
       fontSize: 25, height: 1.2, fontWeight: FontWeight.w700)),
     const SizedBox(height: 18),
-    const LuxuryHero(title: 'O padrão Roger\'s Barber.',
+    LuxuryHero(title: 'O padrão Roger\'s Barber.',
       description: 'Sua operação, sua equipe e a experiência de cada cliente em um só lugar.',
-      actionLabel: 'ABRIR A AGENDA', onAction: _noop),
+      actionLabel: 'ABRIR A AGENDA', onAction: () => onOpen(2)),
     const SizedBox(height: 20),
     const SectionHeading('Visão geral'),
     Row(children: [
