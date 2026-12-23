@@ -6,9 +6,9 @@
 - A tipografia é intencionalmente hierárquica: títulos serifados de alto contraste, textos e controles em sans-serif legível, com números e preços em pesos fortes.
 
 ## Fotografia
-As fotografias abaixo são carregadas de imagens hospedadas no Unsplash, com parâmetros de tamanho reduzido para dispositivos móveis. Os autores e páginas de origem estão identificados para rastreabilidade. A disponibilidade depende de conexão com a internet; os cartões possuem fallback visual.
+As fotografias de serviços abaixo são carregadas do Unsplash, com parâmetros de tamanho reduzido para dispositivos móveis. O hero principal é uma arte original incorporada ao pacote, disponível offline. Os autores e páginas de origem das fotos externas estão identificados para rastreabilidade; os cartões possuem fallback visual.
 
-- Ambiente premium / hero: Xalo Mustafa, [Two black and gold barber chairs in a modern salon](https://unsplash.com/photos/barber-chairs-in-modern-salon-k79pEH5HB84) — Unsplash License.
+- Ambiente premium / hero: arte original gerada para Roger's Barber e armazenada localmente em `packages/roger_barber_core/assets/images/hero_barbershop.webp`.
 - Corte / tesoura e pente: Josh Marty, [Barber cutting hair with scissors and comb](https://unsplash.com/photos/barber-cutting-hair-with-scissors-and-comb-sdh4g0H-uXg) — Unsplash License.
 - Barba: Mr Shave, [A barber trimming a man's beard with scissors in a salon](https://unsplash.com/photos/barber-trimming-beard-in-salon-4k60yfGy7fU) — Unsplash License.
 
