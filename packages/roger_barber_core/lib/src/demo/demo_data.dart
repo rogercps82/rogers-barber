@@ -177,7 +177,13 @@ class DemoDataController extends ChangeNotifier {
     final snapshot =
         jsonEncode(_clients.map((client) => client.toJson()).toList());
     _pendingWrite = _pendingWrite.then(
-      (_) => _preferences.setString(_storageKey, snapshot),
+      (_) async {
+        await _preferences.setString(_storageKey, snapshot);
+      },
+      onError: (_) async {
+        // Uma falha anterior não deve impedir as próximas tentativas de gravação.
+        await _preferences.setString(_storageKey, snapshot);
+      },
     );
   }
 }
