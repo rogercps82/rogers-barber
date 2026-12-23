@@ -96,7 +96,7 @@ Evitar aparência genérica, excesso de brilho, dourado chapado em toda a tela o
 
 ## 7. Diretrizes técnicas e de qualidade
 
-A tecnologia definitiva ainda será escolhida antes da implementação do aplicativo. A arquitetura deve permitir dois clientes separados, backend compartilhado, autenticação, armazenamento de mídia, notificações, auditoria e regras de acesso no servidor.
+A tecnologia de interface escolhida é **Flutter (Dart)** para os dois aplicativos, compartilhando uma única base de código multiplataforma para Android e iOS. Serão dois aplicativos/produtos separados — Clientes e ADM — com identidade, navegação, permissões e distribuição próprias, mas com componentes visuais e lógica comum reutilizáveis quando apropriado. O backend será compartilhado e independente dos aplicativos; sua tecnologia e hospedagem serão definidas em uma etapa própria.
 
 - Não acoplar regras de negócio à interface.
 - Modelar permissões e transições de estado explicitamente.
@@ -118,6 +118,23 @@ Quando os arquivos finais forem incorporados, manter uma organização previsív
 
 Os diretórios e assets binários serão adicionados quando os arquivos finais aprovados estiverem disponíveis. Não criar imagens fictícias nem substituir a referência oficial por placeholders.
 
-## 9. Decisões técnicas ainda pendentes
+## 9. Stack escolhida e decisões pendentes
 
-Antes de gerar o esqueleto executável, confirmar a stack de cada aplicativo e do backend, estratégia de hospedagem, autenticação, custos/limites, distribuição Android/iOS e processo de publicação. A arquitetura deste documento é independente de fornecedor para permitir essa decisão sem retrabalho.
+### Aplicativos
+
+- **Flutter + Dart** para Android e iOS, com uma base de código compartilhada.
+- Dois aplicativos separados: Clientes e ADM. Não será um único app com todos os perfis misturados.
+- Componentes compartilhados para design system, acessibilidade, validações e integrações comuns; fluxos e autorização permanecem separados por produto e função.
+- Usar recursos nativos por plugins/canais Flutter quando necessário (biometria, notificações, armazenamento seguro, áudio e recursos de plataforma).
+- Construir a experiência visual premium com componentes Flutter próprios, animações controladas e imagens otimizadas; preservar fluidez em aparelhos de entrada como Moto E20.
+
+### Backend
+
+A tecnologia do backend, banco de dados, autenticação, armazenamento de imagens/áudio, notificações, backups, custos/limites e hospedagem ainda serão avaliados antes da implementação. A autorização e as regras críticas — especialmente aprovação de reservas, concorrência de horários e operações financeiras — devem ser aplicadas no servidor.
+
+### Qualidade e entrega
+
+- Validar builds e fluxos em Android e iOS, incluindo acessibilidade, desempenho e consumo de memória.
+- Manter configuração e segredos fora do repositório público; usar variáveis protegidas e serviços de configuração apropriados.
+- Não inserir dados reais de clientes no GitHub.
+- Definir publicação e distribuição separadamente para cada aplicativo.
