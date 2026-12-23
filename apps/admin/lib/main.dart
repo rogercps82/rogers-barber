@@ -15,7 +15,7 @@ class RogerBarberAdminApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: "Roger's Barber — ADM", debugShowCheckedModeBanner: false,
-    theme: Luxury.theme, home: AdminShell(data: data));
+    theme: Luxury.theme, home: LuxuryIntro(child: AdminShell(data: data)));
 }
 
 class AdminShell extends StatefulWidget {
